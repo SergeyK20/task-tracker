@@ -1,0 +1,35 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: spring-test-project-with-agent
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/task_db
+    username: user
+    password: password
+
+  # Без нее не запускается нужен обязательно диалект
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        # Указание схемы для выполнения запросов из приложения для всего хибера
+        default_schema: task_schema
+
+# настройки для системы версионирования БД
+  flyway:
+    locations: classpath:db/migration
+    #показывает включена ли flyway при запуске приложения или нет
+    enabled: true
+    # какие схемы использовать
+    schemas: task_schema
+    # куда создавать таблицы
+    default-schema: task_schema
+    url: jdbc:postgresql://localhost:5433/task_db #?schema=task_schema
+    user: user
+    password: password
+
+
+
